@@ -8,10 +8,6 @@ locals {
 
 data "google_project" "current" {}
 
-data "google_dns_managed_zone" "zone" {
-  name = "mohitd"
-}
-
 # -------------------------------------------------------------------------------
 # MIME type resolution (one call per source file)
 # -------------------------------------------------------------------------------
@@ -113,12 +109,19 @@ module "lb" {
 # --------------------------------------------------------------------------
 # DNS Configuration
 # --------------------------------------------------------------------------
-resource "google_dns_record_set" "dns" {
-  name = "website.${data.google_dns_managed_zone.zone.dns_name}"
-  type = "A"
-  ttl  = 300
+module "dns" {
+  source      = "./modules/cloud-dns"
+  project_id  = var.project_id
+  name        = "mohitd"
+  type        = "public"
+  create_zone = false
 
-  managed_zone = data.google_dns_managed_zone.zone.name
-
-  rrdatas = [module.lb.lb_ip_address]
+  recordsets = [
+    {
+      name    = "website.mohitd.xyz"
+      type    = "A"
+      ttl     = 300
+      records = [module.lb.lb_ip_address]
+    }
+  ]
 }

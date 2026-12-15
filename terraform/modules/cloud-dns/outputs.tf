@@ -29,7 +29,8 @@ output "name" {
       google_dns_managed_zone.private[*].name,
       google_dns_managed_zone.public[*].name,
       google_dns_managed_zone.reverse_lookup[*].name,
-      google_dns_managed_zone.service_directory[*].name
+      google_dns_managed_zone.service_directory[*].name,
+      data.google_dns_managed_zone.existing[*].name
     ),
     0,
   )
@@ -45,7 +46,8 @@ output "domain" {
       google_dns_managed_zone.private[*].dns_name,
       google_dns_managed_zone.public[*].dns_name,
       google_dns_managed_zone.reverse_lookup[*].dns_name,
-      google_dns_managed_zone.service_directory[*].dns_name
+      google_dns_managed_zone.service_directory[*].dns_name,
+      data.google_dns_managed_zone.existing[*].dns_name
     ),
     0,
   )
@@ -61,7 +63,8 @@ output "name_servers" {
       google_dns_managed_zone.private[*].name_servers,
       google_dns_managed_zone.public[*].name_servers,
       google_dns_managed_zone.reverse_lookup[*].name_servers,
-      google_dns_managed_zone.service_directory[*].name_servers
+      google_dns_managed_zone.service_directory[*].name_servers,
+      data.google_dns_managed_zone.existing[*].name_servers
     ),
   )
 }

@@ -18,9 +18,16 @@
 #                                zone variables                               #
 ###############################################################################
 
+variable "create_zone" {
+  description = "Whether to create the DNS managed zone. Set to false to use an existing managed zone."
+  default     = true
+  type        = bool
+}
+
 variable "domain" {
   description = "Zone domain, must end with a period."
   type        = string
+  default     = null
 }
 
 variable "name" {
